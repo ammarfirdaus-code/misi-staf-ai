@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Dashboard Misi Staf AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0C0A1F;--p:#1A1535;--pink:#F742AE;--l:#C9C2E6;--ok:#1FC48A}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--g);color:#fff;color-scheme:dark;font:600 16px/1.4 Montserrat,Arial,sans-serif;min-height:100dvh}
+h1,h2,p{margin:0}[hidden]{display:none!important}button,input{font:inherit;color:inherit;border:0;border-radius:10px;min-height:44px}button{cursor:pointer;background:#ffffff1f;padding:8px 16px;font-weight:700}
+button:focus-visible,input:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+#masuk{min-height:100dvh;display:grid;place-items:center;padding:20px}#masuk form{display:grid;gap:14px;width:min(360px,100%)}#masuk input{background:#fff;color:var(--g);padding:12px 14px;font-size:20px}#masuk button{background:#C2267F;padding:12px}
+main{padding:clamp(14px,1.8vw,30px);display:grid;gap:clamp(12px,1.2vw,20px);max-width:1800px;margin:auto}
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}header img{width:56px;height:56px}h1{font-size:clamp(24px,2.4vw,40px);font-weight:800;letter-spacing:-.02em;margin-right:auto}
+#mod{display:flex;flex-wrap:wrap;gap:8px}#mod button[aria-pressed=true]{background:#fff;color:var(--g)}
+.g{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,1.2vw,20px);align-items:start}
+section{background:var(--p);border-radius:16px;padding:clamp(14px,1.2vw,22px);display:grid;gap:12px}h2{font-size:clamp(18px,1.4vw,24px);font-weight:800}
+#qr{background:#fff;border-radius:12px;padding:12px}#qr svg{display:block;width:100%;height:auto}#url{font-size:18px;font-weight:700;overflow-wrap:anywhere}
+.n{font-size:56px;font-weight:800;line-height:1}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}li{display:grid;grid-template-columns:1.8em 1.9em minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:7px 12px;border-radius:10px;background:#ffffff0f;font-size:clamp(16px,1.15vw,20px)}
+li:first-child{background:#C2267F}li b{overflow-wrap:anywhere}li i{font-style:normal;border-radius:7px;text-align:center;font-weight:800;background:var(--w)}li small{font-size:14px;color:var(--l)}li:first-child small{color:#fff}li strong{font-weight:800;font-variant-numeric:tabular-nums}
+.b{display:grid;gap:5px}.b div{height:12px;border-radius:9px;background:#ffffff1f;overflow:hidden}.b div i{display:block;height:100%;background:var(--w,var(--ok));transition:width .5s}.b p{display:flex;justify-content:space-between;gap:12px;font-size:clamp(15px,1.05vw,18px);line-height:1.3}.b p span:last-child{white-space:nowrap;font-weight:800}
+.b small{font-size:14px;color:var(--l)}.k{color:var(--l)}footer{display:flex;flex-wrap:wrap;gap:12px;align-items:center;color:var(--l);font-size:14px}footer button{margin-left:auto}
+@media(max-width:1100px){.g{grid-template-columns:1fr 1fr}#s1{grid-column:1/-1;grid-template-columns:200px 1fr;align-items:center}}@media(max-width:720px){.g{grid-template-columns:1fr}}
+</style></head><body>
+<div id="masuk"><form><h1>Dashboard trainer</h1><p id="er">Buka halaman ini melalui pautan dashboard yang penuh.</p></form></div>
+<main id="m" hidden><header><img src="logo.png" alt="Logo Ammarcreava"><h1>Misi Staf AI</h1><div id="mod" role="group" aria-label="Modul yang dibuka untuk peserta"></div></header>
+<div class="g"><section id="s1"><div id="qr" role="img" aria-label="Kod QR untuk masuk game"></div><div><p id="url"></p><p class="n" id="bil">0</p><p class="k">rider sudah masuk</p><p id="sip" class="k"></p></div></section>
+<section><h2>Kedudukan rider</h2><ol id="kd"></ol></section>
+<div style="display:grid;gap:inherit"><section><h2>Purata kumpulan</h2><div id="kp" style="display:grid;gap:12px"></div></section><section><h2 id="sq"></h2><div id="so" style="display:grid;gap:14px"></div></section></div></div>
+<footer><span id="st"></span><button id="ks">Kosongkan semua markah</button></footer></main>
+<script src="qrcode.js"></script><script src="mqtt.min.js"></script><script src="talian.js"></script><script>
+{const GAME=[
+{id:'modul-1',mod:'Modul 1',nama:'Bakri Batu 2',cara:'Kenal staf baharu',soal:[
+ {q:'Seorang kerani menyiapkan satu tugas. Dalam dunia AI, siapa dia?',o:['Chatbot','AI agent','Agentic AI'],b:1,s:'Kaunter ialah chatbot. Kerani ialah AI agent. Seluruh pejabat ialah Agentic AI.'},
+ {q:'Ejen data cari, ejen penulis tulis, ejen penyemak semak. Satu matlamat. Ini apa?',o:['Agentic AI','Chatbot','Enjin carian'],b:0,s:'Beberapa ejen bergerak menuju satu matlamat. Kita beri arah dan luluskan.'},
+ {q:'Token paling dekat dengan apa?',o:['Kata laluan','Nombor siri','Kredit telefon'],b:2,s:'Yang kita taip, yang AI baca dan yang AI jawab, semuanya guna kredit.'},
+ {q:'Nak siapkan surat dan jadual. Pilih “kenderaan” yang mana?',o:['Lori','Kereta','Motosikal'],b:1,s:'Kereta untuk kerja harian. Motosikal untuk jawapan pendek, lori untuk analisis panjang.'},
+ {q:'Kerja mana yang keputusannya kekal pada manusia?',o:['Draf surat','Susun jadual','Tandatangan kontrak'],b:2,s:'Ejen boleh sediakan draf. Keputusan dan tandatangan tetap pada kita.'},
+ {q:'Dalam formula JASA, Agenda bertanya apa?',o:['Bila mula, di mana berhenti?','Siapa dia?','Ikut SOP yang mana?'],b:0,s:'Jawatan: siapa dia. Alat: apa dia boleh capai. Skill: SOP mana. Agenda: bila mula dan berhenti.'}]},
+{id:'modul-2',mod:'Modul 2',nama:'Sungai Abong',cara:'Skill, MCP atau Plugin',soal:[
+ {q:'AI perlu baca senarai belanja dalam Google Drive.',b:1,s:'Nak AI capai data kita, guna MCP.'},
+ {q:'Semua kapsyen mesti ikut gaya bahasa madrasah.',b:0,s:'Nak AI ikut cara kita, guna Skill.'},
+ {q:'Lima sekolah nak set kutipan yang sama: SOP dan sambungan sekali.',b:2,s:'Nak dua-dua dan boleh dikongsi, guna Plugin.'},
+ {q:'Satu bentuk soket, macam-macam app boleh dicucuk.',b:1,s:'MCP ialah bahasa sambungan yang sama untuk semua app.'},
+ {q:'Resipi, periuk dan gas datang dalam satu set katering.',b:2,s:'Plugin ialah pakej: skill dan sambungan dalam satu set.'},
+ {q:'Tulis sekali. Kerani bertukar pun, format surat tetap sama.',b:0,s:'Skill macam resipi: sesiapa yang memasak, rasanya tetap sama.'}
+ ].map(x=>({...x,o:['Skill','MCP','Plugin']}))},
+{id:'modul-3',mod:'Modul 3',nama:'Parit Zin',cara:'Duet, Dots dan rutin',soal:[
+ {q:'Claude Duet dan ChatGPT Dots macam siapa?',o:['Kaunter pertanyaan','Setiausaha yang ketuk pintu dahulu','Penyelia yang tunggu dipanggil'],b:1,s:'Dia menyemak dahulu, kemudian datang kepada kita dengan ringkasan.'},
+ {q:'Arahan mana yang paling jelas?',o:['Hari bekerja 8.30 pagi, beri 3 nama ikut RM. Jangan hantar.','Tolong aku jadi lebih tersusun dan cepat setiap hari.','Semak semua benda, buat yang terbaik untuk madrasah.'],b:0,s:'Ada hasil, ada masa dan ada had. Itu tanggungjawab, bukan harapan.'},
+ {q:'Sebelum sambung kalendar atau folder, tampal apa dahulu?',o:['Senarai penuh penderma','Kata laluan Google','Peraturan tetap: draf sahaja'],b:2,s:'Peraturan dahulu, baru sambungan. Urutan ini penting.'},
+ {q:'Mesej susulan sudah siap ditulis. Siapa yang hantar?',o:['AI, terus','Staf, selepas semak','Tunggu bulan depan'],b:1,s:'AI cari dan tulis. Orang yang semak, hantar dan bercakap.'},
+ {q:'Akaun anda tiada Duet atau Dots. Guna apa?',o:['Pinjam akaun kawan','Tak boleh buat rutin','Scheduled'],b:2,s:'Scheduled, New task, pilih hari dan masa. Rutin tetap berjalan.'},
+ {q:'Satu rutin mula tersilap. Langkah pertama?',o:['Jeda rutin itu','Tambah satu rutin lagi','Biarkan sampai had habis'],b:0,s:'Jeda dahulu, baiki arahan, kemudian baru sambung semula.'}]},
+{id:'modul-4',mod:'Modul 4',nama:'Pekan Lenga',cara:'Hantaran akhir',soal:[
+ {q:'AI tulis “Sudah disemak” dalam Excel resit. Apa kita buat?',o:['Percaya, sebab jumlahnya padan','Padam lajur status','Semak sendiri dengan resit asal'],b:2,s:'Status “Sudah disemak” hanya boleh ditukar oleh orang yang betul-betul menyemak.'},
+ {q:'Resit yang sama muncul dua kali. AI patut buat apa?',o:['Tanda “Perlu semakan” dan beri sebab','Padam salah satu, senyap-senyap','Kira dua-dua dalam jumlah'],b:0,s:'AI menanda, kita memutuskan.'},
+ {q:'Mana yang boleh dimasukkan ke dalam AI?',o:['No. IC waris','Kod murid M013','Kata laluan e-mel'],b:1,s:'Guna kod, bukan nama. IC, gaji, rekod murid, penderma dan kata laluan jangan masuk.'},
+ {q:'Rakan baca borang JASA anda, tetapi dia keliru. Maksudnya?',o:['Tukar ke AI yang lebih mahal','Rakan itu tak pandai AI','SOP belum jelas, baiki dahulu'],b:2,s:'Kalau orang keliru, ejen pun keliru.'},
+ {q:'Hantar, padam atau bayar. AI patut buat apa dahulu?',o:['Buat dahulu, lapor kemudian','Tanya kita, setiap kali','Tanya sekali untuk selamanya'],b:1,s:'Tiga kerja ini sentiasa tunggu kata “lulus”.'},
+ {q:'Semasa bentang, apa yang sama berharga dengan hasil?',o:['Kesilapan AI yang anda jumpa','Slide yang paling cantik','Nama AI yang diguna'],b:0,s:'Satu kesilapan yang dikongsi menyelamatkan semua kumpulan lain.'}]}
+];
+
+const $=i=>document.getElementById(i),W=['#7A35D6','#D92C93','#3B6BFF'],esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');let D={buka:0,sesi:1,v:0,p:[]},M={},TL;
+/* pautan trainer: #t=bilik.kunci.rahsia */
+let B=location.hash.match(/^#t=([a-f0-9]{16})\.([\w-]{22,24})\.([a-f0-9]{24})$/)?.slice(1);if(B){try{localStorage.setItem('misi-trainer',JSON.stringify(B))}catch{}history.replaceState(null,'',location.pathname)}else try{B=JSON.parse(localStorage.getItem('misi-trainer'))}catch{}
+const simpan=()=>{try{localStorage.setItem('misi-papan-'+B[0],JSON.stringify({D:{buka:D.buka,sesi:D.sesi,v:D.v},M}))}catch{}};
+const tukar=()=>{D.p=Object.entries(M).filter(([,x])=>x.sesi===D.sesi).map(([id,x])=>({id,...x}));lukis()};
+const kawal=()=>{D.v=Math.max(Date.now(),D.v+1);TL.hantar('kawal',{v:D.v,t:B[2],buka:D.buka,sesi:D.sesi});simpan();tukar()};
+const bersih=d=>{const n=String(d.n??'').replace(/[\u0000-\u001f]/g,'').trim().slice(0,20);if(!n||![0,1,2].includes(d.k)||!(d.v>0))return null;const s={};for(const g of[0,1,2,3]){const x=d.s?.[g];if(!x||!Array.isArray(x.a))continue;const a=Array.from(x.a.slice(0,6),v=>[0,1,2].includes(v)?v:null);s[g]={a,sk:Math.max(0,Math.min(a.length*150,Math.round(+x.sk)||0))}}return{v:d.v,n,k:d.k,s,sesi:+d.sesi}};
+const lukis=()=>{const p=D.p.map(x=>({...x,j:Object.values(x.s).reduce((a,m)=>a+m.sk,0),betul:Object.entries(x.s).reduce((a,[g,m])=>a+m.a.filter((v,i)=>v===GAME[g].soal[i].b).length,0),jw:Object.values(x.s).reduce((a,m)=>a+m.a.length,0)})).sort((a,b)=>b.j-a.j||a.n.localeCompare(b.n)),g=D.buka;
+ $('mod').innerHTML=GAME.map((m,i)=>`<button data-g="${i}" aria-pressed="${i===g}">${m.mod}: ${m.nama}</button>`).join('');
+ $('bil').textContent=p.length;$('sip').textContent=p.filter(x=>x.s[g]?.a.length>=6).length+' siap '+GAME[g].nama;
+ $('kd').innerHTML=p.length?p.map((x,i)=>`<li><span>${i+1}</span><i style="--w:${W[x.k]}">${'ABC'[x.k]}</i><b>${esc(x.n)}</b><small>${x.betul}/${x.jw} betul</small><strong>${x.j}</strong></li>`).join(''):'<p class="k">Minta peserta imbas QR. Nama mereka akan muncul di sini.</p>';
+ const av=[0,1,2].map(k=>{const a=p.filter(x=>x.k===k);return[a.length,a.length?Math.round(a.reduce((s,x)=>s+x.j,0)/a.length):0]}),mx=Math.max(1,...av.map(a=>a[1]));
+ $('kp').innerHTML=av.map(([n,a],k)=>`<div class="b" style="--w:${W[k]}"><p><span>Kumpulan ${'ABC'[k]}, ${n} orang</span><span>${a}</span></p><div><i style="width:${a/mx*100}%"></i></div></div>`).join('');
+ $('sq').textContent='Kefahaman '+GAME[g].mod;$('so').innerHTML=GAME[g].soal.map((q,i)=>{const a=p.map(x=>x.s[g]?.a[i]).filter(v=>v!=null),b=a.filter(v=>v===q.b).length,c=a.length?Math.round(b/a.length*100):0;return`<div class="b" style="--w:${!a.length||c>=70?'#1FC48A':c>=40?'#FFB020':'#FF5C6C'}"><p><span>${q.q}</span><span>${a.length?b+'/'+a.length:'-'}</span></p><div><i style="width:${c}%"></i></div>${a.length>2&&c<50?`<small>Perlu ulang: ${q.o[q.b]}</small>`:''}</div>`}).join('')};
+const st=o=>{$('st').textContent=(o?'Tersambung.':'Sedang menyambung semula. Markah peserta akan masuk bila talian pulih.')+' Cubaan pertama setiap modul sahaja dikira.'};
+$('mod').onclick=e=>{const b=e.target.closest('button');if(b){D.buka=+b.dataset.g;kawal()}};
+$('ks').onclick=e=>{const b=e.target;if(!b.dataset.y){b.dataset.y=1;b.textContent='Tekan sekali lagi, semua markah akan hilang';setTimeout(()=>{delete b.dataset.y;b.textContent='Kosongkan semua markah'},5000);return}delete b.dataset.y;b.textContent='Kosongkan semua markah';for(const id in M)TL.buang('p/'+id);M={};D.sesi++;D.buka=0;kawal()};
+if(B)(async()=>{try{const x=JSON.parse(localStorage.getItem('misi-papan-'+B[0]));if(x){Object.assign(D,x.D);M=x.M}}catch{}
+ const U=location.origin+location.pathname.replace(/papan\.html$/,'')+'#kelas='+B[0]+'.'+B[1]+'.'+await Talian.cap(B[2]);const q=qrcode(0,'L');q.addData(U);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:8,margin:0,scalable:true});$('url').textContent='Imbas untuk masuk';
+ $('masuk').hidden=true;$('m').hidden=false;tukar();st(false);let dah=false;
+ TL=await Talian.buka({bilik:B[0],kunci:B[1],topik:['p/+','kawal'],sambung:o=>{st(o);if(o&&!dah){dah=true;setTimeout(kawal,2500)}},terima:(t,d)=>{
+  if(t==='kawal'){if(d.t===B[2]&&d.v>D.v){Object.assign(D,{v:d.v,buka:d.buka,sesi:d.sesi});simpan();tukar()}return}
+  const id=t.match(/^p\/([a-z0-9]{12,24})$/)?.[1],x=id&&bersih(d);if(!x||!M[id]&&Object.keys(M).length>=150||M[id]&&M[id].v>=x.v)return;M[id]=x;simpan();tukar()}})})();
+}
+</script></body></html>
