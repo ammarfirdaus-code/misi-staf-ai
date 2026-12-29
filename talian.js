@@ -1,6 +1,6 @@
-/* Talian kelas: mesej disulitkan (AES-GCM) melalui dua geganti MQTT awam. Kunci hanya ada dalam pautan kelas, bukan dalam kod ini. */
+/* Talian kelas: mesej disulitkan (AES-GCM) melalui tiga geganti MQTT awam. Kunci hanya ada dalam pautan kelas, bukan dalam kod ini. */
 window.Talian=(()=>{
- const BR=window.BROKER||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+ const BR=window.BROKER||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://mqtt.eclipseprojects.io:443/mqtt'];
  const b64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
  const cap=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].slice(0,6).map(b=>b.toString(16).padStart(2,'0')).join('');
  async function buka({bilik,kunci,topik,terima,sambung}){
